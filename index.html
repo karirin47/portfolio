@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>私のポートフォリオ</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #f3f7f5;
+      color: #33443b;
+      margin: 0;
+      line-height: 1.8;
+    }
+    header {
+      background-color: #426b58;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    main {
+      max-width: 700px;
+      margin: auto;
+      padding: 20px;
+    }
+    section {
+      background-color: white;
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+    }
+    h2 {
+      color: #426b58;
+    }
+    input, button {
+      font: inherit;
+      padding: 10px;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    button {
+      background-color: #426b58;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    #result {
+      font-weight: bold;
+      margin-top: 20px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>私のポートフォリオ</h1>
+    <p>学んだことを、少しずつ形に。</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>自己紹介</h2>
+      <p>大学でさまざまな分野を学びながら、
+        Webページ制作に挑戦しています。</p>
+      <p>趣味は和太鼓と整理収納です。
+        新しいことに挑戦する気持ちを大切にしています。</p>
+    </section>
+
+    <section>
+      <h2>作品：いいところ診断</h2>
+      <p>名前に応じて、いいところを一つ表示します。
+        学習用に作った、お楽しみの診断です。</p>
+
+      <form id="assessment-form">
+        <label for="user-name">名前・ニックネーム</label><br>
+        <input id="user-name" type="text" maxlength="20"
+               placeholder="例：はな" required>
+        <button type="submit">診断する</button>
+      </form>
+
+      <p id="result" aria-live="polite"></p>
+    </section>
+
+    <section>
+      <h2>制作で工夫したところ</h2>
+      <ul>
+        <li>緑を基調に、落ち着いた色にしました。</li>
+        <li>文章を読みやすいように余白を取りました。</li>
+        <li>名前を入力すると結果が出る機能を付けました。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <small>私のWebページ制作・学習作品</small>
+  </footer>
+
+  <script>
+    'use strict';
+
+    const answers = [
+      '周りの人を笑顔にするところ',
+      '新しいことに挑戦するところ',
+      '相手を思いやるところ',
+      'こつこつ努力できるところ',
+      '自分らしさを大切にするところ'
+    ];
+
+    const form = document.getElementById('assessment-form');
+    const nameInput = document.getElementById('user-name');
+    const result = document.getElementById('result');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const name = nameInput.value.trim();
+
+      if (name === '') {
+        result.textContent = '名前を入力してください。';
+        return;
+      }
+
+      let sum = 0;
+      for (let i = 0; i < name.length; i++) {
+        sum += name.charCodeAt(i);
+      }
+
+      const answer = answers[sum % answers.length];
+      result.textContent =
+        name + 'さんのいいところは、' + answer + 'です。';
+    });
+  </script>
+</body>
+</html>
